@@ -7,8 +7,6 @@ import plotly.express as px
 
 st.set_page_config(page_title="Предсказание цены авто", layout="wide")
 
-TRAIN_URL = "https://githubusercontent.com"
-
 @st.cache_resource
 def load_bundle():
     with open("model_bundle.pickle", "rb") as f:
@@ -16,7 +14,7 @@ def load_bundle():
 
 @st.cache_data
 def load_raw_data():
-    df = pd.read_csv(TRAIN_URL)
+    df = pd.read_csv("cars_train.csv")
     for col in ["mileage", "engine", "max_power"]:
         df[col + "_num"] = df[col].astype(str).str.extract(r"(\d+\.?\d*)")[0].astype(float)
     df["brand"] = df["name"].astype(str).apply(lambda x: x.split()[0])
